@@ -4,3 +4,7 @@
 # Arduino build cache
 simulation/build/
 simulation/build_km3/
+
+# Testy automatyczne (plik wykonywalny) i pliki pośrednie dokumentacji
+tests/test_km3
+docs/*.html
