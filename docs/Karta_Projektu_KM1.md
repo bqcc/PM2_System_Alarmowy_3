@@ -7,6 +7,8 @@
 | Pole | Wartość |
 |:---|:---|
 | **Tytuł Projektu** | Autonomiczny mikroprocesorowy system alarmowy z czujnikiem PIR i wyświetlaczem LCD |
+| **Zespół** | Jakub Banasiewicz, Łukasz Bera, Kacper Bednarz |
+| **Grupa** | 3IZ11A |
 | **Kierunek / Przedmiot** | Podstawy Mechatroniki / Systemy Mikroprocesorowe |
 | **Platforma Sprzętowa** | Arduino UNO (mikrokontroler ATmega328P) |
 | **Środowisko Symulacyjne** | SimulIDE |
@@ -58,19 +60,19 @@ Celem projektu jest opracowanie, zaimplementowanie i zweryfikowanie w symulatorz
 
 ## 5. Podział Ról i Zakres Odpowiedzialności w Zespole
 
-### Osoba A: Warstwa Sprzętowa, Schemat Ideowy i Połączenia w SimulIDE
+### Jakub Banasiewicz: Warstwa Sprzętowa, Schemat Ideowy i Połączenia w SimulIDE
 - Opracowanie kompletnego schematu elektronicznego w środowisku SimulIDE (`simulation/system_alarmowy.sim1`).
 - Dobór komponentów: mikrokontroler Arduino Uno, wyświetlacz HD44780, buzzer piezo, diody LED, rezystory ograniczające i czujnik PIR.
 - Opracowanie mapy pinów i weryfikacja poprawności połączeń elektrycznych w symulatorze.
 - Przygotowanie wstępnej instrukcji uruchomienia na KM2.
 
-### Osoba B: Architektura Oprogramowania i Logika Maszyny Stanów
+### Łukasz Bera: Architektura Oprogramowania i Logika Maszyny Stanów
 - Projekt architektury FSM (Finite State Machine) opartej o `switch-case` / `if-else` dla stanów: `CZUWANIE`, `UZBRAJANIE`, `UZBROJONY`, `ALARM`.
 - Implementacja obsługi sygnałów wejściowych: odczyt czujnika PIR oraz przycisku funkcyjnego z debouncingiem programowym.
 - Zaprogramowanie bezblokującego opóźnienia na wyjście (Exit Delay) opartego o `millis()`.
 - Obsługa przejść i logiki awaryjnego anulowania uzbrajania oraz kasowania alarmu.
 
-### Osoba C: Warstwa Sygnalizacji Wyjściowej, Testy i Dokumentacja
+### Kacper Bednarz: Warstwa Sygnalizacji Wyjściowej, Testy i Dokumentacja
 - Implementacja sterowników elementów wyjściowych: sygnalizacja świetlna (diody LED zielona/czerwona), akustyczna (generowanie tonów syreny na buzzerze) oraz tekstowa (sterowanie biblioteką `LiquidCrystal`).
 - Opracowanie procedury testowej, zestawienie przypadków brzegowych i weryfikacja stabilności.
 - Redagowanie dokumentacji technicznej, Karty Projektu oraz instrukcji pozwalającej na bezproblemowe odtworzenie projektu krok po kroku.

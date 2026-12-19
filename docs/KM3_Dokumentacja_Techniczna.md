@@ -10,7 +10,8 @@
 | Platforma | Arduino UNO (ATmega328P, 16 MHz) |
 | Środowisko | SimulIDE, Arduino IDE 2.x / arduino-cli |
 | Wersja firmware | KM3 – wersja finalna |
-| Zespół | Osoba A, Osoba B, Osoba C (podział ról wg Karty Projektu KM1) |
+| Zespół | Jakub Banasiewicz, Łukasz Bera, Kacper Bednarz |
+| Grupa | 3IZ11A |
 | Repozytorium | github.com/Jacobinoo/PM2_System_Alarmowy |
 | Data | grudzień 2026 |
 
@@ -47,6 +48,14 @@ Wymagania kamienia milowego KM3 i miejsca, w których je zrealizowano:
 | Opisana logika działania czujnika PIR | rozdział 5 (zasada fizyczna, interfejs elektryczny, przetwarzanie programowe, przebiegi czasowe) |
 | Procedura testowa | rozdział 7: 17 testów automatycznych (`tests/`) + ręczna procedura w SimulIDE z protokołem |
 | Instrukcja odtworzenia projektu | rozdział 8 + skrypt `scripts/odtworz_projekt.sh` |
+
+Podział pracy w zespole (zgodnie z Kartą Projektu):
+
+| Członek zespołu | Zakres odpowiedzialności |
+|:---|:---|
+| Jakub Banasiewicz | schemat elektroniczny w SimulIDE (Arduino, PIR, przyciski, diody, buzzer, LCD), mapa pinów, weryfikacja połączeń, instrukcja uruchomienia KM2 |
+| Łukasz Bera | architektura oprogramowania – maszyna stanów, obsługa wejść (czujnik PIR, przycisk), opóźnienia czasowe (czas na wyjście) |
+| Kacper Bednarz | obsługa wyjść (LED, buzzer, LCD), procedura testowa, dokumentacja techniczna PDF i instrukcja odtworzenia projektu |
 
 # 2. Opis systemu i warstwa sprzętowa
 

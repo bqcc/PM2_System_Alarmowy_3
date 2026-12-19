@@ -1,6 +1,6 @@
 # Przewodnik Przygotowania do Obrony KM2
 
-Niniejszy dokument zawiera kompletny plan obrony drugiego kamienia milowego (**KM2**) przed prowadzącym zajęcia: scenariusz demonstracji na żywo w SimulIDE, podział wypowiedzi na 3 osoby oraz zestaw pytań obronnych wraz z gotowymi, wzorcowymi odpowiedziami inżynierskimi.
+Niniejszy dokument zawiera kompletny plan obrony drugiego kamienia milowego (**KM2**) przed prowadzącym zajęcia: scenariusz demonstracji na żywo w SimulIDE, podział wypowiedzi na 3 osoby (Jakub Banasiewicz, Łukasz Bera, Kacper Bednarz) oraz zestaw pytań obronnych wraz z gotowymi, wzorcowymi odpowiedziami inżynierskimi.
 
 ---
 
@@ -47,7 +47,7 @@ Czas trwania prezentacji: **ok. 3–5 minut**. Jedna osoba operuje myszką w Sim
 
 ## 2. Podział Ról na Obronie: Kto o Czym Mówi
 
-### Osoba A (Elektronika, Schemat ideowy, Połączenia)
+### Jakub Banasiewicz (Elektronika, Schemat ideowy, Połączenia)
 * **Co prezentuje**:
   - Schemat w SimulIDE, strukturę podłączeń oraz mapę pinów Arduino.
   - Wybór magistrali 4-bitowej dla LCD (D2–D5, D11, D12) w celu zaoszczędzenia pinów mikrokontrolera.
@@ -55,14 +55,14 @@ Czas trwania prezentacji: **ok. 3–5 minut**. Jedna osoba operuje myszką w Sim
   - Obliczenia rezystorów dla diod LED (220 Ω, prąd ok. 13–14 mA, bezpieczny dla portów Atmega328P o limicie 40 mA).
   - Połączenie linii RW wyświetlacza LCD do masy GND (tryb zapisu).
 
-### Osoba B (Architektura Kodu, Maszyna Stanów, Wejścia)
+### Łukasz Bera (Architektura Kodu, Maszyna Stanów, Wejścia)
 * **Co prezentuje**:
   - Architekturę oprogramowania opartą o Maszynę Stanów (FSM) zrealizowaną w strukturze `switch-case` (`STAN_CZUWANIE`, `STAN_UZBRAJANIE`, `STAN_UZBROJONY`, `STAN_ALARM`).
   - Zastosowanie nieblokującego pomiaru czasu `millis()` zamiast funkcji `delay()`, co gwarantuje natychmiastową reakcję na przycisk i brak zawieszania pętli głównej.
   - Algorytm programowej eliminacji drgań styków (**Debouncing**) z detekcją zbocza opadającego (`HIGH` $\rightarrow$ `LOW`).
   - Logikę obsługi czujnika PIR (odczyt cyfrowy, aktywny tylko w stanie `STAN_UZBROJONY`).
 
-### Osoba C (Peryferia Wyjściowe, Procedura Testowa, Diagnostyka)
+### Kacper Bednarz (Peryferia Wyjściowe, Procedura Testowa, Diagnostyka)
 * **Co prezentuje**:
   - Bezblokowe sterowanie wyjściami: modulację częstotliwości syreny na pinie D6 (`tone()`), pulsowanie diod oraz odświeżanie LCD.
   - Rozwiązanie problemu migotania ekranu LCD: ekran jest odświeżany wyłącznie przy zmianie stanu lub przy zmianie wartości sekundowej licznika.
