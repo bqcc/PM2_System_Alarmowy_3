@@ -30,10 +30,12 @@ Projekt opracowany na przedmiot **Podstawy Mechatroniki / Systemy Mikroprocesoro
 ## 📄 Dokumentacja KM3
 
 - **[`docs/KM3_Dokumentacja_Techniczna.pdf`](docs/KM3_Dokumentacja_Techniczna.pdf)** – dokumentacja techniczna: zmiany KM2 → KM3, architektura i maszyna stanów, **logika działania czujnika PIR**, **procedura testowa** z protokołem, **instrukcja odtworzenia projektu** (źródło: `docs/KM3_Dokumentacja_Techniczna.md`).
+- **[`docs/Instrukcja_macOS.md`](docs/Instrukcja_macOS.md)** – krok po kroku na Macu: instalacja arduino-cli i SimulIDE, ponowna kompilacja, uruchomienie i pokaz testów.
 - Testy automatyczne (17 przypadków, uruchamiane na PC bez sprzętu):
 
   ```bash
-  make -C tests
+  make -C tests            # wersja finalna: 17/17 zaliczonych
+  make -C tests test-v1    # pierwsza wersja KM3: testy wykrywają 12 błędów
   ```
 
 - Odtworzenie projektu od zera (instalacja rdzenia AVR, kompilacja KM2 i KM3, testy, sumy SHA-256):
@@ -79,6 +81,7 @@ PM2_System_Alarmowy/
 │   ├── KM3_Dokumentacja_Techniczna.pdf # Dokumentacja techniczna KM3 (PDF) + źródło .md
 │   ├── diagramy/                     # Diagram FSM (.dot) i przebiegi czasowe PIR (.py) + SVG
 │   ├── narzedzia/                    # Styl i konwerter HTML -> PDF
+│   ├── Instrukcja_macOS.md           # Kompilacja, testy i SimulIDE krok po kroku na macOS
 │   ├── Karta_Projektu_KM1.md         # Karta Projektu (cele, harmonogram, podział ról w zespole)
 │   ├── Mapa_Polaczen.md              # Kompletny pinout i specyfikacja elektryczna
 │   ├── Instrukcja_Uruchomienia_KM2.md # Instrukcja weryfikacji etapu KM2

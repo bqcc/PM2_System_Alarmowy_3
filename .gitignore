@@ -8,3 +8,5 @@ simulation/build_km3/
 # Testy automatyczne (plik wykonywalny) i pliki pośrednie dokumentacji
 tests/test_km3
 docs/*.html
+tests/test_km3_v1
+tests/km3_v1.ino

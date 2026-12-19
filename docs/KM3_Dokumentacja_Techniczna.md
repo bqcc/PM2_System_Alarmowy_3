@@ -342,6 +342,7 @@ Wymagania: system zgodny z POSIX (Linux, macOS lub WSL na Windows), `g++` z obs�
 ```bash
 make -C tests            # kompilacja i wszystkie testy
 make -C tests TC=TC-09   # pojedynczy przypadek
+make -C tests test-v1    # te same testy na pierwszej wersji KM3 (oczekiwane 12 FAIL)
 ```
 
 Oczekiwany wynik:
@@ -356,6 +357,8 @@ Testy firmware: ../src/system_alarmowy_km3/system_alarmowy_km3.ino
 
 Wynik: 17 zaliczonych, 0 niezaliczonych
 ```
+
+Szczegółowa instrukcja dla macOS (instalacja narzędzi, kompilacja, pokaz testów) znajduje się w pliku `docs/Instrukcja_macOS.md`.
 
 Przy niepowodzeniu program wypisuje niespełnione kryterium, numer linii testu oraz aktualną zawartość LCD i kończy się kodem ≠ 0, więc nadaje się też do automatycznej integracji (CI).
 
