@@ -4,6 +4,8 @@ Autonomiczny mikroprocesorowy system alarmowy oparty na **Arduino UNO** oraz cyf
 
 Projekt opracowany na przedmiot **Podstawy Mechatroniki / Systemy Mikroprocesorowe**.
 
+**Zespół (grupa 3IZ11A):** Jakub Banasiewicz, Łukasz Bera, Kacper Bednarz.
+
 ---
 
 ## 📌 Główne Funkcjonalności
@@ -77,7 +79,7 @@ PM2_System_Alarmowy/
 │   ├── KM3_Dokumentacja_Techniczna.pdf # Dokumentacja techniczna KM3 (PDF) + źródło .md
 │   ├── diagramy/                     # Diagram FSM (.dot) i przebiegi czasowe PIR (.py) + SVG
 │   ├── narzedzia/                    # Styl i konwerter HTML -> PDF
-│   ├── Karta_Projektu_KM1.md         # Karta Projektu (cele, harmonogram, podział ról A/B/C)
+│   ├── Karta_Projektu_KM1.md         # Karta Projektu (cele, harmonogram, podział ról w zespole)
 │   ├── Mapa_Polaczen.md              # Kompletny pinout i specyfikacja elektryczna
 │   ├── Instrukcja_Uruchomienia_KM2.md # Instrukcja weryfikacji etapu KM2
 │   ├── Przygotowanie_do_Obrony_KM2.md # Scenariusz obrony KM2 i pytania
