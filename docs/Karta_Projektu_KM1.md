@@ -51,7 +51,7 @@ Celem projektu jest opracowanie, zaimplementowanie i zweryfikowanie w symulatorz
 |:---|:---|:---:|
 | **KM1 – Koncepcja, platforma i schemat wstępny** | Karta Projektu, przypisanie wejść i wyjść mikrokontrolera, opracowanie wstępnego schematu ideowego w SimulIDE (`.sim1`). | **ZREALIZOWANY** |
 | **KM2 – Kod źródłowy, schemat i wstępna weryfikacja** | Działająca robocza wersja oprogramowania C++ obsługująca maszynę stanów, powiązanie kodu ze schematem SimulIDE, instrukcja uruchomienia i testów. | **ZREALIZOWANY** |
-| **KM3 – Kompletna dokumentacja, testy i odtworzenie** | Finalny kod źródłowy, dokumentacja techniczna PDF z opisem logiki PIR, pełna matryca przypadków testowych i instrukcja replikacji. | W toku (kolejny etap) |
+| **KM3 – Kompletna dokumentacja, testy i odtworzenie** | Finalny kod źródłowy, dokumentacja techniczna PDF z opisem logiki PIR (`docs/KM3_Dokumentacja_Techniczna.pdf`), 17 testów automatycznych + procedura akceptacyjna w SimulIDE, instrukcja replikacji i skrypt `scripts/odtworz_projekt.sh`. | **ZREALIZOWANY** |
 | **Finał – Prezentacja i obrona projektu** | Kompletne archiwum projektu, demonstracja symulacji naruszenia strefy w SimulIDE, obrona rozwiązań inżynierskich. | Zaplanowany |
 
 ---

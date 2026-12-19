@@ -1,0 +1,26 @@
+// Diagram maszyny stanów firmware KM3 (Graphviz). Generowanie: dot -Tsvg maszyna_stanow.dot -o maszyna_stanow.svg
+digraph FSM {
+    graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=1.4, ranksep=0.45, pad=0.2, bgcolor="white"];
+    node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, penwidth=1.4, margin="0.18,0.10"];
+    edge  [fontname="DejaVu Sans", fontsize=9, penwidth=1.1, color="#444444"];
+
+    start [shape=circle, label="", width=0.22, style=filled, fillcolor="#222222"];
+
+    KAL  [label="KALIBRACJA\nLED: obie OFF\nLCD: pasek postępu", fillcolor="#eeeeee", color="#888888"];
+    CZU  [label="CZUWANIE\nLED zielona ON\nPIR ignorowany", fillcolor="#dff3e3", color="#2e7d32"];
+    UZBR [label="UZBRAJANIE\nzielona pulsuje 500 ms\nodliczanie 5 s, tykanie", fillcolor="#fff6d6", color="#b28704"];
+    UZB  [label="UZBROJONY\nLED czerwona ON\nPIR aktywny", fillcolor="#fde3e1", color="#c62828"];
+    ALM  [label="ALARM\nczerwona miga 180 ms\nsyrena 900/1400 Hz", fillcolor="#f8b9b4", color="#b71c1c", penwidth=2.2];
+    MEM  [label="PAMIĘĆ ALARMU\nczerwona miga 700 ms\nsyrena wyłączona", fillcolor="#f3e0f7", color="#6a1b9a"];
+
+    start -> KAL [label="zasilanie"];
+    KAL  -> CZU  [label="t ≥ 3 s\n♪ 1800 Hz"];
+    CZU  -> UZBR [label="przycisk\n♪ 1000 Hz"];
+    UZBR -> CZU  [label="przycisk (anuluj)\n♪ 400 Hz"];
+    UZBR -> UZB  [label="t ≥ 5 s\n♪ 1200+1600 Hz"];
+    UZB  -> CZU  [label="przycisk (rozbrój)\n♪ 600 Hz"];
+    UZB  -> ALM  [label="PIR = HIGH\n≥ 30 ms"];
+    ALM  -> CZU  [label="przycisk (kasuj)\n♪ 500 Hz"];
+    ALM  -> MEM  [label="t ≥ 30 s"];
+    MEM  -> CZU  [label="przycisk\n♪ 800 Hz"];
+}
