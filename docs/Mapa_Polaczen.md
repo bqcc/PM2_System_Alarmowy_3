@@ -58,6 +58,8 @@ Wyświetlacz pracuje w trybie 4-bitowym, co pozwala na zaoszczędzenie 4 linii G
 - **GND**: Podłączone do masy wspólnej GND.
 - **OUT**: Wyjście sygnału cyfrowego połączone z pinem **D7** Arduino.
   - W schemacie symulatora SimulIDE wyjście czujnika podłączone jest do węzła z rezystorem ściągającym **10 kΩ (Pull-down)** do masy, co gwarantuje stabilny stan niski (0V) w spoczynku i 5V w momencie wykrycia ruchu przez naciśnięcie przycisku symulacyjnego PIR.
+  - **Poziomy logiczne**: fizyczny HC-SR501 wystawia w stanie wysokim ok. **3,3 V**. ATmega328P przy zasilaniu 5 V uznaje wejście za wysokie od $V_{IH} = 0{,}6 \cdot V_{CC} = 3{,}0\,\text{V}$ – margines ok. 0,3 V jest wystarczający przy krótkich przewodach i wspólnej masie.
+  - Szczegółowy opis logiki czujnika (rozgrzewka, filtr 30 ms, tryby H/L, czas podtrzymania Tx) – rozdział 5 dokumentu `KM3_Dokumentacja_Techniczna.pdf`.
 
 ### 2.4. Diody Sygnalizacyjne LED
 - **Dioda Zielona (Czuwanie / Uzbrajanie)**:

@@ -4,7 +4,10 @@ Kompletny przewodnik uruchomienia, kompilacji oraz testowania projektu **Systemu
 
 Projekt posiada dwie wersje:
 - **KM2 (Wersja bazowa)**: Maszyna stanów (`CZUWANIE`, `UZBRAJANIE`, `UZBROJONY`, `ALARM`), bezblokowa pętla `millis()`, debouncing przycisku, ekran powitalny.
-- **KM3 (Wersja finalna)**: Dodatkowa faza kalibracji sensora PIR ze wskaźnikiem postępu, ikony kłódek (CGRAM) na LCD, potwierdzenia dźwiękowe uzbrojenia/rozbrojenia oraz zabezpieczenie przed hałasem (auto-wygaszenie syreny po 30s z pamięcią zdarzenia).
+- **KM3 (Wersja finalna)**: Dodatkowa faza kalibracji sensora PIR ze wskaźnikiem postępu, filtr zakłóceń wejścia PIR (30 ms), ikony kłódek (CGRAM) na LCD, bezblokowe potwierdzenia dźwiękowe uzbrojenia/rozbrojenia oraz zabezpieczenie przed hałasem (auto-wygaszenie syreny po 30s z pamięcią zdarzenia).
+
+> [!NOTE]
+> Pełna dokumentacja KM3 (logika czujnika PIR, procedura testowa z protokołem, instrukcja odtworzenia projektu) znajduje się w pliku [`KM3_Dokumentacja_Techniczna.pdf`](KM3_Dokumentacja_Techniczna.pdf). Testy automatyczne uruchamia polecenie `make -C tests`.
 
 ---
 
@@ -39,10 +42,10 @@ Wszystkie pliki `.sim1` posiadają już powiązany i w pełni przetestowany wsad
 
 ## 3. Kompilacja Kodu Źródłowego (Opcjonalnie)
 
-Gdy wprowadzisz własne zmiany w kodzie C++, możesz go ponownie skompilować jednym z poniższych sposobów:
+Gdy wprowadzisz własne zmiany w kodzie C++, możesz go ponownie skompilować jednym z poniższych sposobów (wymagany rdzeń `arduino:avr@1.8.8` – wtedy wsad jest identyczny bajt w bajt z plikiem w repozytorium). Najprościej użyć skryptu `./scripts/odtworz_projekt.sh`, który instaluje zależności, kompiluje obie wersje i uruchamia testy.
 
 ### Sposób A: Przez terminal (arduino-cli)
-Będąc w głównym katalogu projektu:
+Będąc w głównym katalogu projektu (poniżej ścieżka do arduino-cli z Arduino IDE na macOS – jeśli arduino-cli jest zainstalowane globalnie, wystarczy `arduino-cli`):
 
 **Dla wersji KM2:**
 ```bash
@@ -97,7 +100,7 @@ Wykonaj poniższe kroki w symulatorze po włączeniu zasilania:
      STAN: CZUWANIE
      System rozbroj.
      ```
-   - W wersji KM3: 3-sekundowa faza "Kalibracja PIR.." z animowanym paskiem postępu, po czym:
+   - W wersji KM3: 3-sekundowa faza "Kalibracja PIR.." z animowanym paskiem postępu w dolnym wierszu, krótki sygnał gotowości, po czym:
      ```text
      [Kłódka Otwarta] STAN: CZUWANIE
      System rozbroj.
@@ -114,7 +117,7 @@ Wykonaj poniższe kroki w symulatorze po włączeniu zasilania:
    - Stan przechodzi w `UZBRAJANIE...`.
    - Na wyświetlaczu LCD pojawia się odliczanie czasu na opuszczenie strefy: `Wyjscie: 5s`, `4s`, `3s`...
    - Zielona dioda pulsuje.
-   - Buzzer emituje krótki dźwięk (kliknięcie) co każdą sekundę.
+   - Buzzer emituje krótki dźwięk (kliknięcie) co każdą sekundę (w KM3 start odliczania potwierdza dodatkowy sygnał 1000 Hz).
 3. **Test anulowania (opcjonalny)**:
    - Jeśli wciśniesz przycisk uzbrojenia w trakcie odliczania, procedura zostanie przerwana i system natychmiast wróci do bezpiecznego stanu `CZUWANIE`.
 
@@ -125,14 +128,14 @@ Wykonaj poniższe kroki w symulatorze po włączeniu zasilania:
    - W wersji KM3 buzzer emituje podwójny sygnał potwierdzenia.
    - LCD wyświetla:
      ```text
-     [Kłódka Zamknięta] STAN: UZBROJONY
+     [Kłódka Zamknięta] STAN:UZBROJONY      (KM2: "STAN: UZBROJONY" bez ikony)
      Monitorowanie...
      ```
 3. **Test rozbrojenia (opcjonalny)**:
    - Wciśnięcie przycisku uzbrojenia w tym stanie rozbraja układ i przywraca stan `CZUWANIE`.
 
 ### Test 4: Wykrycie Intruza i Wzbudzenie Alarmu (ALARM)
-1. **Akcja**: Będąc w stanie `UZBROJONY`, kliknij przycisk **`PIR Ruch`** (symulacja ruchu intruza).
+1. **Akcja**: Będąc w stanie `UZBROJONY`, kliknij przycisk **`PIR Ruch`** (symulacja ruchu intruza). W KM3 sygnał musi trwać co najmniej 30 ms (filtr zakłóceń) – każde normalne kliknięcie myszą spełnia ten warunek.
 2. **Obserwacja**:
    - Natychmiastowa reakcja:
      - LCD wyświetla alarm:
@@ -156,7 +159,7 @@ Wykonaj poniższe kroki w symulatorze po włączeniu zasilania:
    - Po 30 sekundach syrena cichnie (ochrona przetwornika i środowiska przed hałasem).
    - Układ przechodzi do stanu `STAN_PAMIEC_ALARMU`:
      ```text
-     [Dzwonek] BYL ALARM! (x1)
+     [Dzwonek] BYL ALARM x1
      Wcisnij przycisk
      ```
    - Czerwona dioda wolno miga, sygnalizując fakt wystąpienia włamania podczas nieobecności.
@@ -176,11 +179,17 @@ Aby podejrzeć logi w SimulIDE:
    ==================================================
     SYSTEM ALARMOWY ARDUINO UNO - WERSJA FINALNA KM3
    ==================================================
+   Stan -> KALIBRACJA
    [FSM] Kalibracja PIR zakonczona. Gotowy do pracy.
+   Stan -> CZUWANIE
    [FSM] Przycisk wcisniety -> Rozpoczecie procedury uzbrajania
+   Stan -> UZBRAJANIE
    [FSM] Czas na wyjscie minal -> System UZBROJONY
+   Stan -> UZBROJONY
    [FSM] !!! WYKRYTO RUCH! Wzbudzenie alarmu nr: 1
+   Stan -> ALARM
    [FSM] Alarm skasowany przez uzytkownika -> Reset
+   Stan -> CZUWANIE
    ```
 
 ---

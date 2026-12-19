@@ -8,16 +8,37 @@ Projekt opracowany na przedmiot **Podstawy Mechatroniki / Systemy Mikroprocesoro
 
 ## 📌 Główne Funkcjonalności
 
-- **Maszyna stanów (FSM)**:
+- **Maszyna stanów (FSM)** – wersja finalna KM3 ma 6 stanów:
+  - `KALIBRACJA` (3 s rozgrzewki czujnika PIR z paskiem postępu na LCD – wejście PIR ignorowane).
   - `CZUWANIE` (rozbrojony – zielona dioda LED świeci, czujnik PIR nie wywołuje alarmu).
   - `UZBRAJANIE` (odliczanie 5 sekund na opuszczenie strefy, pulsowanie zielonej LED, sygnały dźwiękowe co 1s).
   - `UZBROJONY` (aktywne monitorowanie ruchu – czerwona dioda LED świeci).
-  - `ALARM` (natychmiastowa reakcja na ruch – gwałtowne miganie czerwonej LED, dwutonowa syrena piezo 900/1400 Hz, komunikat na LCD).
+  - `ALARM` (reakcja na ruch w ok. 30 ms – gwałtowne miganie czerwonej LED, dwutonowa syrena piezo 900/1400 Hz, komunikat na LCD).
+  - `PAMIEC_ALARMU` (syrena wyciszana automatycznie po 30 s, na LCD pozostaje informacja i licznik alarmów).
+- **Logika czujnika PIR**: faza rozgrzewki, cyfrowy filtr zakłóceń 30 ms, aktywny tylko w stanie `UZBROJONY`, zatrzask alarmu.
 - **Interfejs użytkownika**:
-  - Wyświetlacz LCD 16x2 w trybie 4-bitowym (sterownik HD44780).
+  - Wyświetlacz LCD 16x2 w trybie 4-bitowym (sterownik HD44780) z własnymi ikonami CGRAM (kłódki, dzwonek).
+  - Bezblokowe potwierdzenia dźwiękowe każdej operacji (sekwencer tonów).
   - Przycisk funkcyjny (uzbrajanie / rozbrajanie / kasowanie alarmu z programowym debouncingiem).
 - **Pełna bezblokowość**:
   - Cała logika oparta o licznik czasu `millis()` (brak blokujących `delay()` w pętli głównej).
+
+---
+
+## 📄 Dokumentacja KM3
+
+- **[`docs/KM3_Dokumentacja_Techniczna.pdf`](docs/KM3_Dokumentacja_Techniczna.pdf)** – dokumentacja techniczna: zmiany KM2 → KM3, architektura i maszyna stanów, **logika działania czujnika PIR**, **procedura testowa** z protokołem, **instrukcja odtworzenia projektu** (źródło: `docs/KM3_Dokumentacja_Techniczna.md`).
+- Testy automatyczne (17 przypadków, uruchamiane na PC bez sprzętu):
+
+  ```bash
+  make -C tests
+  ```
+
+- Odtworzenie projektu od zera (instalacja rdzenia AVR, kompilacja KM2 i KM3, testy, sumy SHA-256):
+
+  ```bash
+  ./scripts/odtworz_projekt.sh
+  ```
 
 ---
 
@@ -53,18 +74,29 @@ Projekt opracowany na przedmiot **Podstawy Mechatroniki / Systemy Mikroprocesoro
 ```text
 PM2_System_Alarmowy/
 ├── docs/
+│   ├── KM3_Dokumentacja_Techniczna.pdf # Dokumentacja techniczna KM3 (PDF) + źródło .md
+│   ├── diagramy/                     # Diagram FSM (.dot) i przebiegi czasowe PIR (.py) + SVG
+│   ├── narzedzia/                    # Styl i konwerter HTML -> PDF
 │   ├── Karta_Projektu_KM1.md         # Karta Projektu (cele, harmonogram, podział ról A/B/C)
 │   ├── Mapa_Polaczen.md              # Kompletny pinout i specyfikacja elektryczna
 │   ├── Instrukcja_Uruchomienia_KM2.md # Instrukcja weryfikacji etapu KM2
+│   ├── Przygotowanie_do_Obrony_KM2.md # Scenariusz obrony KM2 i pytania
 │   └── Instrukcja_Uruchomienia.md    # Pełny przewodnik i scenariusze testowe
 ├── simulation/
 │   ├── system_alarmowy.sim1          # Schemat obwodu w SimulIDE (KM2)
 │   ├── firmware.hex                  # Skompilowany wsad binarny (KM2)
 │   ├── system_alarmowy_km3.sim1      # Schemat obwodu w SimulIDE (KM3)
 │   └── firmware_km3.hex              # Skompilowany wsad binarny (KM3)
+├── scripts/
+│   ├── odtworz_projekt.sh            # Instalacja zależności, kompilacja, testy, SHA-256
+│   └── generuj_pdf.sh                # Generowanie PDF z dokumentacji Markdown
+├── tests/
+│   ├── test_km3.cpp                  # 17 testów funkcjonalnych firmware KM3
+│   ├── mock/                         # Makieta Arduino (czas, piny, tone, LCD HD44780)
+│   └── Makefile
 └── src/
     ├── system_alarmowy/
     │   └── system_alarmowy.ino       # Kod źródłowy C++ (KM2)
     └── system_alarmowy_km3/
-        └── system_alarmowy_km3.ino   # Kod źródłowy C++ (KM3)
+        └── system_alarmowy_km3.ino   # Kod źródłowy C++ (KM3 – wersja finalna)
 ```
